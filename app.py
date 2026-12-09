@@ -542,7 +542,13 @@ temporal que se borra cada vez que el servidor se reinicia.</p>
 
 @app.get("/privacidad", response_class=HTMLResponse, include_in_schema=False)
 def privacidad():
-    return PAGINA_PRIVACIDAD
+    """Sirve privacidad.html (junto a app.py); si no existe, usa el texto básico."""
+    ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "privacidad.html")
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            return f.read()
+    except OSError:
+        return PAGINA_PRIVACIDAD
 
 
 @app.get("/health")

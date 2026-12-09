@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ética y privacidad | AlertaEscolar</title>
+<style>
+:root{color-scheme:light;--fondo:#f5f8fb;--texto:#17263c;--suave:#4d5d73;--azul:#1f4e99;--marca:#ffd84d;--linea:#cfd9e6}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--fondo:#101a2b;--texto:#e8eef7;--suave:#aebbd0;--azul:#8db6f5;--marca:#8a6d00;--linea:#2c3b55}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:1.05rem/1.65 system-ui,sans-serif}
+main,header,footer{max-width:42rem;margin:auto;padding:1.5rem}
+header{padding-top:4rem}
+h1{font:700 clamp(2.2rem,8vw,3.6rem)/1.1 Georgia,serif;margin:0 0 1rem}
+h2{font:700 1.5rem/1.25 Georgia,serif;color:var(--azul);margin:0 0 .6rem}
+section{border-top:1px solid var(--linea);padding:1.6rem 0}
+p{margin:0 0 .8rem}
+mark{background:var(--marca);color:inherit;padding:0 .15em}
+nav a{display:inline-block;margin:0 1rem .4rem 0;color:var(--azul)}
+footer{color:var(--suave);font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ética y privacidad</h1>
+  <p><mark>AlertaEscolar da una alerta, no toma una decisión.</mark></p>
+  <nav aria-label="Secciones">
+    <a href="#alerta">Alerta</a><a href="#datos">Datos personales</a><a href="#sesgos">Sesgos y errores</a><a href="#transparencia">Transparencia</a>
+  </nav>
+</header>
+<main>
+  <section id="alerta">
+    <h2>Una alerta, no una decisión</h2>
+    <p>El modelo solo señala a quién conviene acercarse primero. Cualquier decisión académica la toma una persona, con más información y escuchando al estudiante. El sistema lo recuerda en cada resultado.</p>
+  </section>
+  <section id="datos">
+    <h2>Datos personales</h2>
+    <p>Para evaluar a un estudiante no se necesitan su nombre, CURP, matrícula, correo ni teléfono. Usa un alias como “Alumno 3”. Si un mensaje incluye un CURP, el sistema no lo procesa y pide quitarlo.</p>
+    <p>El historial guarda solo los cinco datos académicos y el nivel, sin alias ni número de teléfono.</p>
+    <p>En una escuela pública, los datos de los estudiantes están protegidos por la Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados; para usar el sistema con datos reales se necesita el aviso de privacidad y la autorización de la institución.</p>
+  </section>
+  <section id="sesgos">
+    <h2>Sesgos y errores</h2>
+    <p>Un árbol aprende de los datos con que se entrena. Si los datos históricos reflejan desigualdades (por ejemplo, estudiantes que trabajan y faltan más), el modelo puede repetirlas. Por eso no se usan variables como sexo, edad, colonia o nivel económico, y el resultado siempre lo revisa una persona.</p>
+    <p>El modelo actual se entrenó con datos sintéticos y su exactitud de prueba es de 0.82: <mark>aproximadamente 2 de cada 10 clasificaciones pueden fallar</mark>, casi siempre entre niveles vecinos.</p>
+  </section>
+  <section id="transparencia">
+    <h2>Transparencia</h2>
+    <p>Cada resultado muestra las reglas del árbol que llevaron a la decisión y la certeza del modelo. Las métricas y las reglas completas del árbol se pueden consultar en la ruta /modelo.</p>
+  </section>
+  <section id="whatsapp">
+    <h2>Aviso de privacidad para WhatsApp</h2>
+    <p>Al escribir a AlertaEscolar por WhatsApp, el sistema recibe tu número y el contenido del mensaje para poder responderte. El historial de evaluaciones guarda solo los cinco datos académicos y el nivel.</p>
+    <p>Los mensajes pasan por WhatsApp (Meta) y se procesan en servidores de Render. Para generar explicaciones, el resultado de la evaluación y el texto de tus preguntas se envían a un modelo de lenguaje Llama que se ejecuta en Groq.</p>
+    <p>Para preguntar por tus datos o pedir que se eliminen, escribe a <a href="mailto:jorgesorin29@gmail.com">jorgesorin29@gmail.com</a>.</p>
+  </section>
+</main>
+<footer>AlertaEscolar, proyecto de alerta temprana de riesgo académico.</footer>
+</body>
+</html>
