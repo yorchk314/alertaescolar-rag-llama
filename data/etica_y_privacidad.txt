@@ -1,0 +1,34 @@
+# Ética y privacidad — AlertaEscolar
+
+## Una alerta, no una decisión
+
+El modelo solo señala a quién conviene acercarse primero. Cualquier
+decisión académica la toma una persona, con más información y escuchando
+al estudiante. El sistema lo recuerda en cada resultado.
+
+## Datos personales
+
+Para evaluar a un estudiante no se necesitan su nombre, CURP, matrícula,
+correo ni teléfono. Usa un alias como "Alumno 3". Si un mensaje incluye un
+CURP, el sistema no lo procesa y pide quitarlo. El historial guarda solo
+los cinco datos académicos y el nivel, sin alias ni número de teléfono.
+En una escuela pública, los datos de los estudiantes están protegidos por
+la Ley General de Protección de Datos Personales en Posesión de Sujetos
+Obligados; para usar el sistema con datos reales se necesita el aviso de
+privacidad y la autorización de la institución.
+
+## Sesgos y errores
+
+Un árbol aprende de los datos con que se entrena. Si los datos históricos
+reflejan desigualdades (por ejemplo, estudiantes que trabajan y faltan
+más), el modelo puede repetirlas. Por eso no se usan variables como sexo,
+edad, colonia o nivel económico, y el resultado siempre lo revisa una
+persona. El modelo actual se entrenó con datos sintéticos y su exactitud
+de prueba es de 0.82: aproximadamente 2 de cada 10 clasificaciones pueden
+fallar, casi siempre entre niveles vecinos.
+
+## Transparencia
+
+Cada resultado muestra las reglas del árbol que llevaron a la decisión y
+la certeza del modelo. Las métricas y las reglas completas del árbol se
+pueden consultar en la ruta /modelo.

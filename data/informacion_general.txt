@@ -1,0 +1,60 @@
+# Información general — AlertaEscolar, sistema de alerta temprana de riesgo académico
+
+## Qué es AlertaEscolar
+
+AlertaEscolar es un sistema de aprendizaje automático que ayuda al
+personal docente a detectar con anticipación qué estudiantes podrían estar
+en riesgo de reprobar una materia. Usa un árbol de decisión que analiza
+cinco datos del estudiante y clasifica el riesgo como bajo, medio o alto.
+Atiende por WhatsApp y por una página web de chat. Es un proyecto escolar
+de demostración.
+
+## Para qué sirve y para qué no
+
+La clasificación es una señal de alerta para ofrecer apoyo a tiempo, no
+una decisión final sobre el estudiante. No sirve para reprobar, castigar,
+dar de baja ni etiquetar a nadie. El personal docente siempre revisa el
+resultado junto con lo que conoce del estudiante: su contexto, su
+esfuerzo y lo que el estudiante mismo cuente.
+
+## Variables de entrada
+
+Calificación promedio (escala de 0 a 10), porcentaje de asistencia (0 a
+100), porcentaje de tareas entregadas (0 a 100), calificación de exámenes
+(0 a 10) y número de materias reprobadas anteriormente.
+
+## Niveles de riesgo
+
+Riesgo bajo: el estudiante mantiene un rendimiento adecuado.
+Riesgo medio: se recomienda prestar atención a su desempeño.
+Riesgo alto: se recomienda buscar apoyo académico.
+Cada evaluación incluye la certeza del modelo, las reglas del árbol que
+llevaron a la decisión, las señales de alerta concretas (por ejemplo,
+asistencia menor a 80 %) y acciones de apoyo sugeridas.
+
+## Flujo de funcionamiento
+
+Ingresar datos, procesar la información, analizar los datos con el árbol
+de decisión, clasificar el riesgo y mostrar el resultado con su
+explicación y las acciones de apoyo.
+
+## Cómo usarlo por WhatsApp
+
+Escribe EVALUAR y el asistente te pide uno por uno los cinco datos.
+También puedes mandar todo en un mensaje, por ejemplo: promedio 6.5,
+asistencia 70, tareas 60, exámenes 6, reprobadas 2. Escribe MODELO para
+ver cómo se entrenó el árbol y qué tan exacto es. No escribas nombres
+completos, CURP ni matrícula: usa un alias como "Alumno 3".
+
+## Cómo usarlo en la página web
+
+En la página de chat llena el formulario de un estudiante o carga un
+archivo CSV con todo el grupo. El CSV debe tener las columnas alias,
+calificacion_promedio, porcentaje_asistencia, tareas_entregadas_pct,
+calificacion_examenes y materias_reprobadas_prev. El resultado del grupo
+se ordena de mayor a menor riesgo.
+
+## Contacto
+
+Para dudas del proyecto escribe al WhatsApp 492 555 0303. AlertaEscolar es
+un proyecto escolar y sus datos de contacto son de ejemplo.

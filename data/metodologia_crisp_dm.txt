@@ -1,0 +1,71 @@
+# Metodología CRISP-DM y modelo — AlertaEscolar
+
+## Rama de la inteligencia artificial
+
+El sistema usa aprendizaje automático supervisado, en concreto un problema
+de clasificación: a partir de ejemplos ya etiquetados, el modelo aprende a
+asignar una de tres clases (riesgo bajo, medio o alto). Se implementa en
+Python con scikit-learn (DecisionTreeClassifier) y NumPy.
+
+## Qué es un árbol de decisión
+
+Un árbol de decisión hace preguntas sencillas sobre los datos, por
+ejemplo "¿la asistencia es menor o igual a 79.5 %?", y según la respuesta
+baja por una rama hasta llegar a una hoja con la clase. Su ventaja es que
+se puede explicar: el sistema muestra las reglas que siguió cada
+estudiante. Su desventaja es que puede memorizar los datos si se deja
+crecer demasiado; por eso se limita la profundidad.
+
+## Etapas de CRISP-DM
+
+1. Comprensión del problema: detectar a tiempo a los estudiantes que
+podrían reprobar para ofrecerles apoyo.
+2. Comprensión de los datos: cinco variables académicas por estudiante.
+3. Preparación de los datos: validación de rangos (0 a 10, 0 a 100) y
+separación de 80 % de los datos para entrenar y 20 % para evaluar,
+manteniendo la proporción de cada nivel.
+4. Modelado: árbol de decisión; la profundidad (de 3 a 8) se elige con
+validación cruzada de 5 particiones y cada hoja necesita al menos 3 casos.
+5. Evaluación: exactitud, recall por nivel y matriz de confusión con el
+20 % que el modelo no vio. Importa sobre todo el recall del riesgo alto,
+porque no detectar a un estudiante en riesgo es el error más costoso.
+6. Resultados (despliegue): API en Render, página web y WhatsApp.
+
+## Datos de entrenamiento
+
+El cuaderno original tenía 10 estudiantes, muy pocos para evaluar un
+modelo. Se generaron 600 estudiantes sintéticos con una semilla fija más
+los 10 originales (610 en total). Ningún dato es de una persona real. La
+etiqueta se calculó con una regla de puntos: promedio menor a 6 suma 3,
+menor a 7 suma 2 y menor a 8 suma 1; asistencia menor a 70 % suma 3,
+menor a 80 % suma 2 y menor a 90 % suma 1; tareas menores a 50 % suman 2
+y menores a 70 % suman 1; exámenes menores a 6 suman 2 y menores a 7
+suman 1; 3 o más materias reprobadas suman 2 y 1 o más suman 1. De 0 a 2
+puntos es riesgo bajo, de 3 a 6 medio y de 7 a 12 alto. A un 5 % de los
+casos se les cambió el nivel al vecino para simular que la realidad no es
+perfecta.
+
+## Resultados del modelo
+
+Con los datos sintéticos el árbol elegido tiene profundidad 5 y 23 hojas.
+Exactitud en validación cruzada: 0.80. Exactitud en el conjunto de prueba:
+0.82. Recall en el conjunto de prueba: riesgo bajo 0.88, riesgo medio
+0.73 y riesgo alto 0.85. La variable más importante es la calificación
+promedio, seguida de la asistencia. En la matriz de confusión ningún
+estudiante de riesgo alto se clasificó como bajo, ni al revés. Las
+métricas actualizadas se consultan en la ruta /modelo.
+
+## Limitaciones
+
+Los datos son sintéticos: antes de usarlo en una escuela hay que volver a
+entrenarlo con datos históricos reales, anonimizados y con permiso. Las
+cinco variables no capturan causas personales, económicas o de salud. El
+modelo puede equivocarse, sobre todo entre riesgo bajo y medio. Por eso la
+clasificación es una alerta y no una decisión.
+
+## Referencias
+
+IBM. What is machine learning? IBM. What is CRISP-DM? Pedregosa, F. et al.
+(2011). Scikit-learn: Machine Learning in Python. Journal of Machine
+Learning Research, 12, 2825-2830. McKinney, W. (2022). Python for Data
+Analysis (3.a ed.). O'Reilly.
